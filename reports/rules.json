@@ -1,0 +1,11 @@
+{
+  "planner": "rules",
+  "cases": 30,
+  "passed": 29,
+  "errors": 0,
+  "sql_cells_checked": 2304,
+  "p50_ms": 8.995,
+  "p95_ms": 21.36,
+  "review_required": 17,
+  "api_fees_usd_per_task": 0
+}

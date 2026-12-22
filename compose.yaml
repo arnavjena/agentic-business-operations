@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: desk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD to an alphanumeric secret}
+      POSTGRES_DB: operations
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U desk -d operations"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - orders:/var/lib/postgresql/data
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://desk:${POSTGRES_PASSWORD}@db/operations
+      REVIEWER_KEY: ${REVIEWER_KEY:?Set REVIEWER_KEY}
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  orders:

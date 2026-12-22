@@ -1,0 +1,11 @@
+{
+  "planner": "gguf",
+  "cases": 30,
+  "passed": 24,
+  "errors": 0,
+  "sql_cells_checked": 2304,
+  "p50_ms": 494.935,
+  "p95_ms": 1928.4,
+  "review_required": 20,
+  "api_fees_usd_per_task": 0
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations desk · Arnav Jena</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f7;color:#132d37;font:16px/1.5 system-ui,sans-serif;margin:0;--line:#dae3e6;--green:#006f62;--muted:#4c6570;--red:#bc492f}
+.wrap{max-width:1190px;padding:0 28px;margin:auto}header{background:white;border-bottom:1px solid var(--line)}
+header .wrap,.line,form{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .wrap{min-height:66px}header b{font-size:19px;letter-spacing:-.6px}header span{font-size:14px;color:var(--muted)}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1.2px;line-height:1.16}h2{font-size:19px;letter-spacing:-.45px}
+p{color:var(--muted);margin-top:8px}small,.muted{color:var(--muted);font-size:14px}
+.kicker{letter-spacing:1.5px;font-size:12px;font-weight:700;text-transform:uppercase;color:var(--green);margin-bottom:7px}
+.top{margin:30px 0 22px}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #c3d1d6;border-radius:8px;padding:10px 14px;max-width:100%}
+select,button{cursor:pointer;font-weight:600;font-size:14px}button:hover{background:#ebf5f2}button:disabled{opacity:.6;cursor:auto}
+select{padding-right:36px;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%23345963' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center/14px}
+#q,input{flex:1;min-width:0;font-size:16px;font-weight:450}form{background:white;padding:7px;border-radius:12px;border:1px solid #c5d4da;gap:6px;box-shadow:0 3px 8px #102a3707}form input,form select{border:none}
+.primary{background:var(--green);border-color:var(--green);color:white}.primary:hover{background:#00584d}
+.hero{background:#10323d;color:white;border-radius:16px;padding:24px 28px;margin:20px 0 16px;display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;align-items:center;gap:18px}
+.hero small{color:#c5d9df}.hero strong{display:block;font-size:clamp(22px,2.5vw,32px);letter-spacing:-1px;font-weight:600;margin:3px 0}
+.hero em{font-size:14px;font-style:normal}.hero svg{width:100%;height:70px;display:block}.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+section,details{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}
+#answer{margin:9px 0 19px;line-height:1.6}#bars{display:grid;gap:15px;padding:16px 0;border-top:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:124px 1fr 112px;gap:10px;font-size:14px;align-items:center}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}.track{height:15px;border-radius:3px;background:#eff3f5;position:relative}.track i{height:100%;position:absolute;border-radius:3px}.track:after{content:'';position:absolute;left:50%;height:21px;top:-3px;border-left:1px solid #9bb0b7}
+.sum{border-top:1px solid var(--line);padding-top:14px;font-size:15px;font-weight:650}
+.tag{font-size:13px;color:#00665c;background:#e0f4ed;padding:4px 9px;border-radius:5px;font-weight:650}
+#decision{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+#task{color:#163740;font-weight:550}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 10px}
+#key{width:100%;margin-top:12px}#feedback{font-size:14px;font-weight:600;color:var(--green)}
+details{margin-top:16px;padding:17px 21px}summary{cursor:pointer;font-weight:600}
+#forecast{margin-top:16px}footer{padding:24px 0 40px;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}a{color:var(--green)}#error{color:#9c331b}#activity p{border-top:1px solid var(--line);padding-top:10px}#forecast h2{margin-bottom:4px}
+@media(max-width:850px){.hero{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.wrap{padding:0 16px}.hero,section{padding:18px}header .wrap{gap:4px;padding-top:10px;padding-bottom:10px}}
+@media(max-width:540px){.bar{grid-template-columns:92px 1fr 94px;gap:5px;font-size:13px}.hero{gap:16px 8px}.hero strong{font-size:21px}.top{margin:20px 0 14px}form{display:grid;grid-template-columns:1fr}#q{width:100%;text-overflow:ellipsis}header span{font-size:13px}}
+</style></head>
+<body><header><div class="wrap"><b>Operations desk</b><span id="mode">Portfolio demo · Simulated orders</span></div></header>
+<main class="wrap">
+<div class="top line"><div><div class="kicker">Q4 2025 &nbsp; / &nbsp; Compared with Q3</div><h1>Quarterly business review</h1></div>
+<select id="scope" aria-label="Region"><option value="All">All regions</option><option>East</option><option>North</option><option>South</option><option>West</option></select></div>
+<form id="ask"><select id="q" aria-label="Question"></select><button class="primary" id="run">Investigate</button></form>
+<p id="error" role="alert"></p>
+<div id="results">
+<div class="hero" id="kpis"></div>
+<div class="grid"><section>
+<div class="line"><h2 id="topic">What changed?</h2><small id="area"></small></div>
+<div id="answer" aria-live="polite"></div>
+<h2>What moved profit?</h2><p class="muted">Green adds to profit. Orange reduces it.</p>
+<div id="bars"></div><div class="line sum"><span>Change in profit</span><span id="net"></span></div>
+</section>
+<div>
+<section id="decisionPanel">
+<div class="line"><h2>Recommended action</h2><span class="tag" id="owner"></span></div>
+<p id="task"></p><p id="evidence"></p>
+<details id="scenario"><summary>What if we close part of the gap?</summary>
+<label for="recovery">Share recovered · <b id="share"></b></label>
+<input type="range" id="recovery" value="25" min="0" max="100" step="5" style="width:100%;accent-color:#007868;padding:0">
+<p id="estimate"></p><small>Illustration only. Assumes unchanged sales and no extra cost to implement.</small></details>
+<div id="decision"><b>Reviewer decision</b>
+<p class="muted" id="disclaimer"></p>
+<input type="password" id="key" placeholder="Reviewer key" aria-label="Reviewer key" autocomplete="off" hidden>
+<div class="buttons"><button class="primary" id="approve">Approve ticket</button><button id="reject">Reject</button></div>
+<div role="status" id="feedback"></div></div></section>
+<section id="forecast"><div class="kicker">Next quarter</div><h2 id="projection"></h2><p id="confidence"></p></section>
+</div></div>
+<details id="audit"><summary>Decision history</summary><div id="activity"></div></details>
+<details><summary>How the answer was checked</summary><p id="trace"></p><p>Net sales = gross sales less discounts and returns. Profit = net sales less product costs, shipping and allocated overhead. Each bar shows the change in profit due to one item.</p><p>We compare shipping per unit and other variable charges per rupee of gross sales. A change in these rates is a lead to investigate. It cannot establish why someone made a decision.</p><p id="source"></p></details>
+</div><footer>Arnav Jena &nbsp; · &nbsp; 17,280 simulated orders &nbsp; · &nbsp; January 2022 to December 2025 &nbsp; · &nbsp; <a href="https://github.com/arnavjena/agentic-business-operations">View project on GitHub</a></footer></main>
+<script>
+const cases=__CASES__,questions=__QUESTIONS__;
+const $=id=>document.getElementById(id), live=false;
+const cash=x=>'₹'+Math.abs(x).toLocaleString('en-IN'),signed=x=>(x>=0?'+':'−')+cash(x),pretty=x=>'₹'+(x/100000).toFixed(2)+' lakh';
+let current=null,actions=[],busy=false;
+const write=(id,s)=>$(id).textContent=s;
+const labels={gross:'Gross sales',goods:'Product costs',discounts:'Discounts',freight:'Shipping',returns:'Returns',overhead:'Overhead'};
+if(live){
+  const input=document.createElement('input');input.id='q';input.value=questions[0];input.maxLength=240;input.setAttribute('aria-label','Question');$('q').replaceWith(input);
+  write('mode','Local API · Simulated orders');$('key').hidden=false;
+}else questions.forEach((text,i)=>$('q').add(new Option(text,i)));
+function spark(series){
+ const lo=Math.min(...series),hi=Math.max(...series),pts=series.map((v,i)=>[i*16,59-50*(v-lo)/(hi-lo||1)]);
+ return '<svg viewBox="-4 0 250 68" role="img" aria-label="Quarterly operating profit from 2022 to 2025"><polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="#74dfc7" stroke-width="2.6" fill="none"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(i===15?4:2)+'" fill="'+(i===15?'#ffbc8f':'#74dfc7')+'"><title>Q'+(i%4+1)+' '+(2022+Math.floor(i/4))+' · '+cash(series[i])+'</title></circle>').join('')+'</svg>';
+}
+function render(d){
+ current=d;
+ if(d.intent==='unsupported'){$('results').hidden=true;write('error',d.answer);return}
+ $('results').hidden=false;
+ const o=d.old,n=d.new,f=d.forecast,delta=n.profit-o.profit;
+ const card=(label,value,diff,unit='%')=>'<div><small>'+label+'</small><strong>'+value+'</strong><em style="color:'+(diff<0?'#ffb590':'#7ee4cb')+'">'+(diff>=0?'+':'')+diff.toFixed(1)+unit+' vs Q3</em></div>';
+ $('kpis').innerHTML=card('Net sales',pretty(n.revenue),100*(n.revenue/o.revenue-1))+card('Operating profit',pretty(n.profit),100*(n.profit/o.profit-1))+card('Profit margin',n.margin.toFixed(1)+'%',n.margin-o.margin,' pts')+(f?'<div><small>Profit · 16 quarters</small>'+spark(f.quarterly)+'</div>':card('Units sold',n.units.toLocaleString('en-IN'),100*(n.units/o.units-1)));
+ write('answer',d.answer);write('area',d.scope==='All'?'All regions':d.scope);
+ const mx=Math.max(...Object.values(d.changes).map(Math.abs));
+ $('bars').innerHTML=Object.entries(d.changes).map(([k,x])=>{const w=50*Math.abs(x)/mx;return '<div class="bar"><span>'+labels[k]+'</span><div class="track"><i style="background:'+(x<0?'#ce603f':'#098879')+';width:'+w+'%;left:'+(x<0?50-w:50)+'%"></i></div><b>'+signed(x)+'</b></div>'}).join('');
+ write('net',signed(delta));$('decisionPanel').hidden=!d.task;$('forecast').hidden=!f;
+ if(f){write('projection',pretty(f.next)+' projected profit');write('confidence','Based on '+(f.lag===4?'the same quarter last year':'the previous quarter')+'. The forecast missed by '+cash(f.holdout_mae)+' on average across four checks. No savings assumed.')}
+ if(d.task){
+ $('scenario').hidden=d.driver==='sales';
+ $('scenario').open=false;
+ $('recovery').value=25;
+ $('recovery').oninput=()=>{
+   const rate=Number($('recovery').value), recovered=Math.round(d.focus.impact*rate/100);
+   write('share',rate+'%');
+   write('estimate','Closing '+rate+'% of the '+cash(d.focus.impact)+' gap would add '+cash(recovered)+' to quarterly profit.');
+ };
+ $('recovery').oninput();
+ write('task',d.task);write('owner',d.owner);
+ const x=d.focus;
+ write('evidence',d.driver==='freight'?'Express orders in '+x.name+' changed from '+x.before.express+' to '+x.after.express+'. Check delivery promises before changing service.':d.driver==='sales'?'Check order quantities and discounts before adjusting prices.':'At the previous rate, this group would have spent '+cash(x.impact)+' less. This is a comparison, not guaranteed savings.');
+ write('disclaimer',live?'Approval creates an internal work ticket. No pricing or shipping changes are made.':'Practice only. Approval adds a sample ticket to this tab until you refresh.');
+ write('feedback','');$('approve').disabled=$('reject').disabled=false;
+ }
+ write('trace',d.trace.join(' · '));write('source',live?'Planner: '+d.usage.mode+' · '+d.elapsed_ms+' ms for this investigation.':'This demo replays saved results for four questions and five region choices. Run the Python app for live SQL and reviewer authentication.');
+}
+async function request(url,options){
+ const r=await fetch(url,options);
+ if(!r.ok)throw Error(r.status===403?'Check the reviewer key.':r.status===409?'This case was already decided.':'Request failed. Check the server and try again.');
+ return r.json()
+}
+async function run(){
+ if(busy)return;busy=true;$('scope').disabled=$('q').disabled=true;write('error','');$('run').disabled=true;
+ try{
+ const scope=$('scope').value;
+ const d=live?await request('/api/investigate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scope,question:$('q').value})}):cases[scope][+$('q').value];
+ render(d);
+ }catch(e){write('error',e.message);$('results').hidden=true}finally{busy=false;$('run').disabled=$('q').disabled=$('scope').disabled=false}
+}
+async function historyList(){
+ let list=actions;
+ if(live){const h=await request('/api/activity');list=h.events.map(e=>e.at.slice(0,19)+' UTC · '+e.case_id.slice(0,8)+' · '+e.event+' '+(h.tickets.find(t=>t.case_id===e.case_id)?.task||''))}
+ $('activity').replaceChildren(...(list.length?list:['No decisions in this session.']).map(t=>{const p=document.createElement('p');p.textContent=t;return p}))
+}
+async function review(decision){
+ if(busy||!current.task)return;busy=true;
+ try{
+ if(live)await request('/api/review/'+current.case,{method:'POST',headers:{'Content-Type':'application/json','X-Reviewer-Key':$('key').value},body:JSON.stringify({decision})});
+ const msg=decision==='approve'?(live?'Ticket created':'Sample ticket created'):'Rejected. No ticket created.';
+ if(!live)actions.unshift(msg+' · '+current.scope+' · '+current.task);
+ write('feedback',msg);$('approve').disabled=$('reject').disabled=true;$('key').value='';await historyList();
+ }catch(e){write('feedback',e.message)}finally{busy=false}
+}
+$('ask').onsubmit=e=>{e.preventDefault();run()};$('approve').onclick=()=>review('approve');$('reject').onclick=()=>review('reject');
+$('audit').ontoggle=()=>{if($('audit').open)historyList().catch(e=>write('activity',e.message))};
+for(const id of ['scope','q'])$(id).oninput=()=>{$('results').hidden=true;write('error','Select Investigate to refresh this view.')};
+run();
+</script></body></html>
