@@ -1,8 +1,12 @@
-# Agentic business operations · Operations desk
+# Operations Desk
 
-An AI system that acts like a company's digital operations team, capable of analysing data, identifying problems, recommending solutions and executing approved actions.
+**Sales rose 4.7%. Why did profit fall 15%?**
 
-**Sales went up. Why did profit fall?** This project follows that question from the order ledger to a work ticket for the logistics team. A reviewer has the final say.
+The first place to look is the West region. It had 270 orders in each quarter, but express shipments jumped from 24 to 241. Were all those upgrades necessary?
+
+Operations Desk checks the order ledger, works out what changed and drafts a ticket for a logistics review. A person decides whether to create the ticket. The example uses a simulated Indian appliance distributor.
+
+[Browse the quarterly numbers](data/quarterly.csv) · [Download all 17,280 simulated orders (ZIP)](https://github.com/arnavjena/agentic-business-operations/raw/refs/heads/main/data/orders.zip) · [Check the shipping calculation](data/README.md)
 
 [Download the interactive demo](https://github.com/arnavjena/agentic-business-operations/raw/refs/heads/main/docs/index.html) · [How it works](ENGINEERING.md) · [Test results](reports/rules.csv)
 
@@ -12,7 +16,7 @@ Save the HTML file and open it in a browser. Choose a region, select a question 
 
 ## What the investigation found
 
-The example company is a fictional Indian appliance distributor. The ledger contains 17,280 simulated orders from 2022 to 2025. The fourth quarter of 2025 includes a deliberate change in delivery choices, promotions and returns.
+The ledger covers 2022 to 2025. The simulation changes delivery choices, promotions and returns in the last quarter to see whether the investigation can separate their effects.
 
 | Company-wide | Jul–Sep 2025 | Oct–Dec 2025 | Change |
 |---|---:|---:|---:|
